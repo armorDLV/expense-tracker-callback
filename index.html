@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>coinZ — Conexión bancaria</title>
+    <script>
+        // Página puente del OAuth de Enable Banking: reenvía el callback a la app coinZ
+        // preservando los parámetros (code, state, ...). Enable Banking exige redirect https;
+        // la app captura el esquema coinz://callback. No hace ninguna llamada de red.
+        (function () {
+            var query = window.location.search || "";
+            window.location.replace("coinz://callback" + query);
+        })();
+    </script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0F1116; color: #EEF0F3;
+               text-align: center; padding-top: 48px; }
+        a { color: #B9E94A; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <p>Volviendo a coinZ…</p>
+    <p>Si no se abre automáticamente, <a id="link" href="coinz://callback">toca aquí</a>.</p>
+    <script>
+        document.getElementById("link").href = "coinz://callback" + (window.location.search || "");
+    </script>
+</body>
+</html>
